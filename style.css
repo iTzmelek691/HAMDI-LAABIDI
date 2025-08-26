@@ -1,0 +1,119 @@
+/* Base styling */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #222222;
+    --card-bg: #f9f9f9;
+    --card-hover-bg: #e0e0e0;
+    --btn-bg: #222222;
+    --btn-text: #ffffff;
+  }
+  
+  body {
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: var(--card-bg);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  
+  h1 {
+    margin: 0;
+  }
+  
+  #theme-toggle {
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    border: none;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+  }
+  
+  #theme-toggle:hover {
+    background-color: #555;
+  }
+  
+  .gallery {
+    max-width: 960px;
+    margin: 2rem auto;
+    display: flex;
+    justify-content: space-around;
+    gap: 1.5rem;
+    padding: 0 1rem;
+  }
+  
+  /* Card styling */
+  .card {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 300px;
+    padding: 1rem;
+    text-align: center;
+    opacity: 0;
+    animation: fadeInUp 0.7s forwards;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+  }
+  
+  .card:nth-child(1) {
+    animation-delay: 0.1s;
+  }
+  .card:nth-child(2) {
+    animation-delay: 0.3s;
+  }
+  .card:nth-child(3) {
+    animation-delay: 0.5s;
+  }
+  
+  .card:hover {
+    background-color: var(--card-hover-bg);
+    transform: translateY(-10px);
+  }
+  
+  .card img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+  }
+  
+  /* Animations */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Dark mode overrides */
+  body.dark-mode {
+    --bg-color: #121212;
+    --text-color: #e0e0e0;
+    --card-bg: #1e1e1e;
+    --card-hover-bg: #333333;
+    --btn-bg: #e0e0e0;
+    --btn-text: #121212;
+  }
+  
+  body.dark-mode header {
+    background-color: var(--card-bg);
+    box-shadow: 0 2px 6px rgba(255,255,255,0.1);
+  }
+  
+  body.dark-mode #theme-toggle:hover {
+    background-color: #bbb;
+  }
+  
